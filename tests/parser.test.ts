@@ -29,6 +29,10 @@ test('selectEvents rejects invalid limits', () => {
   assert.throws(() => selectEvents('', 'delta', -1), /limit/);
 });
 
+test('selectEvents rejects an empty event name', () => {
+  assert.throws(() => selectEvents('', ''), /event name/);
+});
+
 test('isStreamEvent requires a string event field', () => {
   assert.equal(isStreamEvent({ event: 'delta' }), true);
   assert.equal(isStreamEvent({ event: 1 }), false);
